@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Maria Flores — Buquês Artesanais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #fbf9fc;
+      --bg-soft: #f3eef7;
+      --bg-lavender: #efe8f5;
+      --accent: #8f72a8;
+      --accent-dark: #6f5388;
+      --text-main: #2e2636;
+      --text-muted: #6e6378;
+      --border: #e5dceb;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo-text {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Introdução interativa: fita larga, laço largo e flor central ===== */
+    .gift-intro {
+      --pull: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .gift-intro.is-hidden {
+      display: none;
+    }
+
+    .gift-curtain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50%;
+      z-index: 1;
+      transition: transform 0.12s ease-out;
+    }
+
+    .gift-curtain--top {
+      top: 0;
+      background: linear-gradient(180deg, #f3ecf8 0%, #fbf9fc 100%);
+      border-bottom: 1px solid rgba(143, 114, 168, 0.22);
+      transform: translateY(calc(var(--pull) * -12%));
+    }
+
+    .gift-curtain--bottom {
+      bottom: 0;
+      background: linear-gradient(180deg, #fbf9fc 0%, #ede4f4 100%);
+      border-top: 1px solid rgba(143, 114, 168, 0.22);
+      transform: translateY(calc(var(--pull) * 12%));
+    }
+
+    .gift-top-label {
+      position: absolute;
+      top: max(32px, env(safe-area-inset-top, 20px) + 16px);
+      z-index: 4;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      opacity: calc(1 - var(--pull) * 1.6);
+      transition: opacity 0.2s ease;
+      text-align: center;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    /* Faixa principal bem larga de ponta a ponta */
+    .gift-ribbon {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(calc(var(--pull) * 70px));
+      transition: transform 0.08s linear;
+    }
+
+    .gift-ribbon-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      background: linear-gradient(180deg, #b89fd0 0%, #8f72a8 48%, #6c5085 100%);
+      box-shadow: 0 12px 28px rgba(111, 83, 136, 0.28);
+      transition: transform 0.12s ease-out;
+    }
+
+    .gift-ribbon-half::after {
+      content: "";
+      position: absolute;
+      inset: 10px 0;
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.4);
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    .gift-ribbon-half--left {
+      left: 0;
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+      transform: translateX(calc(var(--pull) * -28%));
+    }
+
+    .gift-ribbon-half--right {
+      right: 0;
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+      transform: translateX(calc(var(--pull) * 28%));
+    }
+
+    /* Laço mais largo atrás da flor */
+    .gift-bow {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+    }
+
+    .gift-bow:active {
+      cursor: grabbing;
+    }
+
+    .bow-loop {
+      position: absolute;
+      width: 112px;
+      height: 70px;
+      border-radius: 50% 50% 45% 45%;
+      border: 18px solid #9c7db7;
+      background: rgba(143, 114, 168, 0.22);
+      box-shadow: 0 8px 20px rgba(111, 83, 136, 0.26);
+      transition: transform 0.12s ease-out;
+    }
+
+    .bow-loop--left {
+      right: 42px;
+      transform: rotate(-16deg) scaleX(calc(1 + var(--pull) * 0.22)) translateX(calc(var(--pull) * -28px));
+    }
+
+    .bow-loop--right {
+      left: 42px;
+      transform: rotate(16deg) scaleX(calc(1 + var(--pull) * 0.22)) translateX(calc(var(--pull) * 28px));
+    }
+
+    .bow-tail {
+      position: absolute;
+      top: 40px;
+      width: 38px;
+      height: 112px;
+      background: linear-gradient(180deg, #8f72a8 0%, #6f5388 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      box-shadow: 0 10px 22px rgba(111, 83, 136, 0.22);
+      transform-origin: top center;
+      transition: transform 0.12s ease-out;
+    }
+
+    .bow-tail--left {
+      left: calc(50% - 44px);
+      transform: rotate(18deg) scaleY(calc(1 + var(--pull) * 0.35)) translateX(calc(var(--pull) * -12px));
+    }
+
+    .bow-tail--right {
+      right: calc(50% - 44px);
+      transform: rotate(-18deg) scaleY(calc(1 + var(--pull) * 0.35)) translateX(calc(var(--pull) * 12px));
+    }
+
+    /* Flor no meio do laço */
+    .gift-flower {
+      position: relative;
+      z-index: 5;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--border);
+      box-shadow: 0 14px 34px rgba(46, 38, 54, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(calc(1 + var(--pull) * 0.15)) rotate(calc(var(--pull) * 24deg));
+      transition: transform 0.12s ease-out, opacity 0.25s ease;
+    }
+
+    .gift-flower svg {
+      width: 78px;
+      height: 78px;
+    }
+
+    .gift-hint {
+      position: absolute;
+      bottom: max(32px, env(safe-area-inset-bottom, 20px) + 16px);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      opacity: calc(1 - var(--pull) * 1.8);
+      transition: opacity 0.2s ease;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .gift-arrow {
+      font-size: 1.25rem;
+      color: var(--accent);
+      animation: bounceDown 1.6s infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    .gift-skip-btn {
+      background: var(--white);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Animação final ao abrir o presente */
+    .gift-intro.is-opening .gift-ribbon {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(150px);
+    }
+
+    .gift-intro.is-opening .gift-ribbon-half--left {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-120%) rotate(-4deg);
+    }
+
+    .gift-intro.is-opening .gift-ribbon-half--right {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(120%) rotate(4deg);
+    }
+
+    .gift-intro.is-opening .bow-loop--left {
+      transition: transform 0.65s ease-out, opacity 0.45s ease;
+      transform: rotate(-38deg) translateX(-85px) scaleX(1.3);
+      opacity: 0;
+    }
+
+    .gift-intro.is-opening .bow-loop--right {
+      transition: transform 0.65s ease-out, opacity 0.45s ease;
+      transform: rotate(38deg) translateX(85px) scaleX(1.3);
+      opacity: 0;
+    }
+
+    .gift-intro.is-opening .bow-tail--left {
+      transition: transform 0.7s ease-out, opacity 0.45s ease;
+      transform: rotate(36deg) translateY(65px) scaleY(1.4);
+      opacity: 0;
+    }
+
+    .gift-intro.is-opening .bow-tail--right {
+      transition: transform 0.7s ease-out, opacity 0.45s ease;
+      transform: rotate(-36deg) translateY(65px) scaleY(1.4);
+      opacity: 0;
+    }
+
+    .gift-intro.is-opening .gift-flower {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transform: scale(1.3) rotate(36deg);
+      opacity: 0;
+    }
+
+    .gift-intro.is-opening .gift-curtain--top {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+      transform: translateY(-102%);
+    }
+
+    .gift-intro.is-opening .gift-curtain--bottom {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+      transform: translateY(102%);
+    }
+
+    .gift-intro.is-done {
+      pointer-events: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 249, 252, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .logo-sub {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      background: var(--accent);
+      color: var(--white);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-family: "Inter", sans-serif;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-header:hover {
+      background: var(--accent-dark);
+      color: var(--white);
+    }
+
+    .btn-replay {
+      background: transparent;
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: "Inter", sans-serif;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-replay:hover {
+      background: var(--bg-lavender);
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 80px;
+      background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-page) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      font-family: "Inter", sans-serif;
+      transition: background 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--accent-dark);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-lavender);
+    }
+
+    .hero-image {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.3;
+      border: 1px solid var(--border);
+      background: var(--bg-lavender);
+    }
+
+    /* Section Header */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      font-family: "Inter", sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    /* Opções de Serviço (Cards) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-img {
+      aspect-ratio: 4 / 4;
+      overflow: hidden;
+      background: var(--bg-lavender);
+    }
+
+    .card-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .card-price {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Sobre a Maria */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-img {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.5;
+      border: 1px solid var(--border);
+      background: var(--bg-lavender);
+    }
+
+    .about-content h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      margin-bottom: 16px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .about-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Trabalhos já feitos */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .gallery-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .gallery-img {
+      aspect-ratio: 4 / 4.2;
+      overflow: hidden;
+      background: var(--bg-lavender);
+    }
+
+    .gallery-caption {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gallery-caption h3 {
+      font-size: 1.4rem;
+    }
+
+    .gallery-caption span {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--bg-lavender);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Como encomendar */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .step-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cta-box {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-lavender);
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-note {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--accent-dark);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* Modais */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 38, 54, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90dvh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .modal-order {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      padding: 28px 24px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-lavender);
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-body h3,
+    .modal-order h3 {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+      padding-right: 32px;
+    }
+
+    .modal-body .price {
+      font-size: 1rem;
+      color: var(--accent-dark);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .modal-body p,
+    .modal-order > p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-group select,
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: "Inter", sans-serif;
+      font-size: 16px; /* evita zoom automático no iOS */
+      color: var(--text-main);
+      background: var(--bg-page);
+      outline: none;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.45;
+    }
+
+    /* ===== Mobile & Tablet (<= 820px) ===== */
+    @media (max-width: 820px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .nav-wrapper {
+        height: 68px;
+      }
+
+      .logo-text {
+        font-size: 1.18rem;
+      }
+
+      .logo-sub {
+        font-size: 0.56rem;
+      }
+
+      .btn-replay {
+        padding: 7px 11px;
+        font-size: 0.75rem;
+      }
+
+      .btn-header {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+      }
+
+      /* Laço e flor proporcionais no mobile */
+      .gift-ribbon {
+        height: 74px;
+      }
+
+      .gift-ribbon-half::after {
+        inset: 8px 0;
+      }
+
+      .gift-flower {
+        width: 84px;
+        height: 84px;
+      }
+
+      .gift-flower svg {
+        width: 60px;
+        height: 60px;
+      }
+
+      .bow-loop {
+        width: 74px;
+        height: 48px;
+        border-width: 12px;
+      }
+
+      .bow-loop--left {
+        right: 28px;
+      }
+
+      .bow-loop--right {
+        left: 28px;
+      }
+
+      .bow-tail {
+        top: 28px;
+        width: 28px;
+        height: 84px;
+      }
+
+      .bow-tail--left {
+        left: calc(50% - 32px);
+      }
+
+      .bow-tail--right {
+        right: calc(50% - 32px);
+      }
+
+      .hero {
+        padding: 44px 0 56px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .modal,
+      .steps-grid,
+      .services-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-actions,
+      .about-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-outline,
+      .about-actions .btn-primary,
+      .about-actions .btn-outline {
+        flex: 1 1 auto;
+      }
+
+      .gallery-caption {
+        padding: 16px 18px;
+        flex-wrap: wrap;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ===== Celulares bem pequenos (<= 400px) ===== */
+    @media (max-width: 400px) {
+      .logo-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .logo-text {
+        font-size: 1.05rem;
+      }
+
+      .btn-replay {
+        padding: 6px 9px;
+        font-size: 0.7rem;
+      }
+
+      .btn-header {
+        padding: 7px 12px;
+        font-size: 0.75rem;
+      }
+
+      .gift-ribbon {
+        height: 64px;
+      }
+
+      .gift-flower {
+        width: 72px;
+        height: 72px;
+      }
+
+      .gift-flower svg {
+        width: 50px;
+        height: 50px;
+      }
+
+      .bow-loop {
+        width: 60px;
+        height: 40px;
+        border-width: 10px;
+      }
+
+      .bow-loop--left {
+        right: 24px;
+      }
+
+      .bow-loop--right {
+        left: 24px;
+      }
+
+      .bow-tail {
+        top: 24px;
+        width: 24px;
+        height: 70px;
+      }
+
+      .bow-tail--left {
+        left: calc(50% - 28px);
+      }
+
+      .bow-tail--right {
+        right: calc(50% - 28px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Introdução interativa: fita larga de ponta a ponta com laço e flor no meio -->
+  <div class="gift-intro" id="giftIntro" role="dialog" aria-label="Abrir presente">
+    <div class="gift-curtain gift-curtain--top"></div>
+    <div class="gift-curtain gift-curtain--bottom"></div>
+
+    <div class="gift-top-label">Maria Flores — Buquês Artesanais</div>
+
+    <div class="gift-ribbon" id="giftRibbon">
+      <div class="gift-ribbon-half gift-ribbon-half--left"></div>
+      <div class="gift-ribbon-half gift-ribbon-half--right"></div>
+
+      <div class="gift-bow" id="giftBow">
+        <span class="bow-loop bow-loop--left"></span>
+        <span class="bow-loop bow-loop--right"></span>
+        <span class="bow-tail bow-tail--left"></span>
+        <span class="bow-tail bow-tail--right"></span>
+
+        <!-- Flor no meio do laço -->
+        <div class="gift-flower" id="giftFlower" aria-hidden="true">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(50,50)">
+              <ellipse cx="0" cy="-26" rx="13" ry="20" fill="#cbb4df" />
+              <ellipse cx="0" cy="-26" rx="13" ry="20" fill="#b799d1" transform="rotate(60)" />
+              <ellipse cx="0" cy="-26" rx="13" ry="20" fill="#cbb4df" transform="rotate(120)" />
+              <ellipse cx="0" cy="-26" rx="13" ry="20" fill="#b799d1" transform="rotate(180)" />
+              <ellipse cx="0" cy="-26" rx="13" ry="20" fill="#cbb4df" transform="rotate(240)" />
+              <ellipse cx="0" cy="-26" rx="13" ry="20" fill="#b799d1" transform="rotate(300)" />
+              <ellipse cx="0" cy="-16" rx="9" ry="14" fill="#9c7db7" transform="rotate(30)" />
+              <ellipse cx="0" cy="-16" rx="9" ry="14" fill="#8f72a8" transform="rotate(90)" />
+              <ellipse cx="0" cy="-16" rx="9" ry="14" fill="#9c7db7" transform="rotate(150)" />
+              <ellipse cx="0" cy="-16" rx="9" ry="14" fill="#8f72a8" transform="rotate(210)" />
+              <ellipse cx="0" cy="-16" rx="9" ry="14" fill="#9c7db7" transform="rotate(270)" />
+              <ellipse cx="0" cy="-16" rx="9" ry="14" fill="#8f72a8" transform="rotate(330)" />
+              <circle cx="0" cy="0" r="10" fill="#f5e39c" stroke="#d9bd5f" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="gift-hint">
+      <span>Arraste para baixo para puxar o laço</span>
+      <span class="gift-arrow" aria-hidden="true">&#8595;</span>
+      <button type="button" class="gift-skip-btn" id="giftOpenBtn">Abrir presente</button>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 21c4.5-3.2 7-7 7-11a7 7 0 0 0-14 0c0 4 2.5 7.8 7 11Z" />
+          <path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+        </svg>
+        <span class="logo-text">
+          Maria Flores
+          <span class="logo-sub">Buquês Artesanais</span>
+        </span>
+      </a>
+
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Opções</a>
+        <a href="#sobre">Sobre mim</a>
+        <a href="#feitos">Trabalhos feitos</a>
+        <a href="#encomendar">Como encomendar</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-replay" id="replayIntroBtn">Rever laço</button>
+        <button type="button" class="btn-header open-order-modal">Pedir agora</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Capa -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">Feito à mão com carinho</span>
+        <h1>Buquês artesanais <em>para durar para sempre.</em></h1>
+        <p>
+          Crio flores e buquês sob medida em <strong>cetim</strong> e
+          <strong>veludo</strong> (limpador de cachimbo / haste de chenille),
+          pensados nos mínimos detalhes para presentear quem você ama.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary open-order-modal">Pedir agora &rsaquo;</button>
+          <a href="#servicos" class="btn-outline">Ver opções</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="imagens/rosacetimlilas.jpg" alt="Buquê de rosas de cetim lilás feito pela Maria" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Opções de Serviço -->
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Opções de serviço</h2>
+        <p>Escolha o estilo que mais combina com o seu presente. Faço nas cores e quantidades que você preferir.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="cetim">Cetim</button>
+        <button class="filter-btn" data-filter="veludo">Veludo</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Sobre a Maria -->
+  <section class="section section-soft" id="sobre">
+    <div class="container about-grid">
+      <div class="about-img">
+        <img src="imagens/perfil.png" alt="Maria, criadora dos buquês artesanais" />
+      </div>
+
+      <div class="about-content">
+        <span class="hero-tag">Quem faz</span>
+        <h2>Oi, eu sou a Maria</h2>
+        <p>
+          Transformo fitas de <strong>cetim</strong> e hastes de
+          <strong>veludo</strong> (limpador de cachimbo) em buquês delicados e
+          duradouros. Cada pétala, laço e embalagem é montado à mão por mim,
+          com calma e atenção a cada detalhe.
+        </p>
+        <p>
+          Como trabalho por encomenda, consigo personalizar as cores, o tamanho
+          do buquê e o estilo de embalagem para combinar exatamente com a
+          ocasião — seja um aniversário, uma surpresa romântica ou um mimo especial.
+        </p>
+        <div class="about-actions">
+          <a href="#feitos" class="btn-primary">Ver trabalhos já feitos &rsaquo;</a>
+          <a href="https://instagram.com/msflowers.studio" target="_blank" rel="noopener noreferrer" class="btn-outline">@msflowers.studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria de Trabalhos Já Feitos -->
+  <section class="section" id="feitos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Alguns trabalhos já feitos</h2>
+        <p>Buquês reais que já saíram da minha mesa direto para mãos especiais.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Como encomendar -->
+  <section class="section section-soft" id="encomendar">
+    <div class="container">
+      <div class="section-header">
+        <h2>Como encomendar</h2>
+        <p>É bem simples pedir o seu buquê personalizado.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Escolha o material</h3>
+          <p>Decida entre flores de cetim ou veludo (limpador de cachimbo) e as suas cores favoritas.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Me chame no WhatsApp</h3>
+          <p>Combinamos o tamanho do buquê, a embalagem, o valor e o prazo de produção.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Feito para você</h3>
+          <p>Preparo tudo à mão com muito carinho e aviso assim que estiver pronto para entrega ou retirada.</p>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <button type="button" class="btn-primary open-order-modal">Pedir agora pelo WhatsApp &rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo">
+        <span class="logo-text">
+          Maria Flores
+          <span class="logo-sub">Buquês Artesanais</span>
+        </span>
+      </div>
+
+      <p class="footer-note">Porque flores também podem ser eternas.</p>
+
+      <div class="footer-links">
+        <a href="#" id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://instagram.com/msflowers.studio" target="_blank" rel="noopener noreferrer">Instagram (@msflowers.studio)</a>
+        <a href="#servicos">Opções</a>
+        <a href="#feitos">Trabalhos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Produto / Trabalho -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">&times;</button>
+      <div class="modal-img">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span class="card-tag" id="modalCategory"></span>
+        <h3 id="modalTitle"></h3>
+        <div class="price" id="modalPrice"></div>
+        <p id="modalDesc"></p>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="modalWaBtn">
+          Quero encomendar parecido
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal "Pedir Agora" com mensagem pronta personalizada -->
+  <div class="modal-backdrop" id="orderModalBackdrop">
+    <div class="modal modal-order">
+      <button class="modal-close" id="orderModalClose" aria-label="Fechar">&times;</button>
+      <h3>Pedir agora</h3>
+      <p>Personalize se quiser ou já clique em enviar para abrir a mensagem pronta no WhatsApp.</p>
+
+      <div class="form-group">
+        <label for="orderMaterial">Material preferido</label>
+        <select id="orderMaterial">
+          <option value="flores de cetim">Flores de cetim</option>
+          <option value="flores de veludo (limpador de cachimbo)">Flores de veludo (limpador de cachimbo)</option>
+          <option value="cetim ou veludo (ainda estou em dúvida)">Ainda estou em dúvida</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="orderColor">Cor desejada (opcional)</label>
+        <input type="text" id="orderColor" placeholder="Ex.: lilás, rosa, vermelho..." />
+      </div>
+
+      <div class="form-group">
+        <label for="orderMessage">Mensagem que será enviada no WhatsApp</label>
+        <textarea id="orderMessage"></textarea>
+      </div>
+
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="sendOrderWaBtn" style="width: 100%;">
+        Enviar mensagem no WhatsApp &rsaquo;
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "554488449592";
+
+    const servicos = [
+      {
+        titulo: "Buquê de Cetim Lilás",
+        categoria: "cetim",
+        categoriaLabel: "Cetim",
+        preco: "Sob encomenda",
+        imagem: "imagens/rosacetimlilas.jpg",
+        descricao:
+          "Rosas modeladas à mão em fita de cetim com brilho delicado. Pode ser feito em lilás ou na cor que você escolher."
+      },
+      {
+        titulo: "Buquê de Veludo Roxo",
+        categoria: "veludo",
+        categoriaLabel: "Veludo (limpador de cachimbo)",
+        preco: "Sob encomenda",
+        imagem: "imagens/veludoroxa.jpg",
+        descricao:
+          "Flores macias e cheias de textura feitas com haste de veludo (limpador de cachimbo), com acabamento artesanal."
+      }
+    ];
+
+    const trabalhosFeitos = [
+      {
+        titulo: "Buquê de Flores em Veludo",
+        categoriaLabel: "Veludo",
+        imagem: "imagens/floresveludofeita.png",
+        descricao:
+          "Trabalho entregue em flores de veludo (limpador de cachimbo) com combinação suave e acabamento delicado."
+      },
+      {
+        titulo: "Buquê de Rosas de Cetim",
+        categoriaLabel: "Cetim",
+        imagem: "imagens/rosascetimfeita.png",
+        descricao:
+          "Rosas artesanais feitas em fita de cetim, montadas em papel especial e laço combinando."
+      },
+      {
+        titulo: "Buquê Veludo Rosa",
+        categoriaLabel: "Veludo",
+        imagem: "imagens/veludorosafeita.png",
+        descricao:
+          "Arranjo feito à mão em tons de rosa com hastes de veludo, leve e cheio de charme."
+      },
+      {
+        titulo: "Buquê Veludo Vermelho",
+        categoriaLabel: "Veludo",
+        imagem: "imagens/veludovermelhofeita.png",
+        descricao:
+          "Clássico e marcante: flores vermelhas em veludo (limpador de cachimbo) com embalagem artesanal."
+      }
+    ];
+
+    function buildWhatsAppUrl(message) {
+      const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
+      return `https://api.whatsapp.com/send?phone=${cleanNumber}&text=${encodeURIComponent(message)}`;
+    }
+
+    const servicesGrid = document.getElementById("servicesGrid");
+    function renderServices(filter = "todos") {
+      servicesGrid.innerHTML = "";
+      const list =
+        filter === "todos"
+          ? servicos
+          : servicos.filter((item) => item.categoria === filter);
+
+      list.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img">
+            <img src="${item.imagem}" alt="${item.titulo}" />
+          </div>
+          <div class="card-body">
+            <span class="card-tag">${item.categoriaLabel}</span>
+            <div class="card-title">${item.titulo}</div>
+            <div class="card-price">${item.preco}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openModal(item));
+        servicesGrid.appendChild(card);
+      });
+    }
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    trabalhosFeitos.forEach((item) => {
+      const el = document.createElement("div");
+      el.className = "gallery-item";
+      el.innerHTML = `
+        <div class="gallery-img">
+          <img src="${item.imagem}" alt="${item.titulo}" />
+        </div>
+        <div class="gallery-caption">
+          <h3>${item.titulo}</h3>
+          <span>${item.categoriaLabel}</span>
+        </div>
+      `;
+      el.addEventListener("click", () =>
+        openModal({
+          ...item,
+          preco: "Trabalho já entregue — encomende o seu"
+        })
+      );
+      galleryGrid.appendChild(el);
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderServices(btn.dataset.filter);
+      });
+    });
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalImg = document.getElementById("modalImg");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+
+    function openModal(item) {
+      modalImg.src = item.imagem;
+      modalImg.alt = item.titulo;
+      modalCategory.textContent = item.categoriaLabel;
+      modalTitle.textContent = item.titulo;
+      modalPrice.textContent = item.preco || "Sob encomenda";
+      modalDesc.textContent = item.descricao;
+      modalWaBtn.href = buildWhatsAppUrl(
+        `Oi, Maria! Vi o "${item.titulo}" no seu site e gostaria de encomendar um buquê parecido. Pode me passar os valores e prazos?`
+      );
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    const orderModalBackdrop = document.getElementById("orderModalBackdrop");
+    const orderModalClose = document.getElementById("orderModalClose");
+    const orderMaterial = document.getElementById("orderMaterial");
+    const orderColor = document.getElementById("orderColor");
+    const orderMessage = document.getElementById("orderMessage");
+    const sendOrderWaBtn = document.getElementById("sendOrderWaBtn");
+
+    function updateOrderMessage() {
+      const material = orderMaterial.value;
+      const color = orderColor.value.trim();
+      const colorText = color ? ` na cor ${color}` : "";
+      orderMessage.value = `Oi, Maria! Tudo bem? Vi seu portfólio e tenho interesse em encomendar um buquê artesanal de ${material}${colorText}. Pode me passar os valores e a disponibilidade?`;
+      sendOrderWaBtn.href = buildWhatsAppUrl(orderMessage.value);
+    }
+
+    orderMaterial.addEventListener("change", updateOrderMessage);
+    orderColor.addEventListener("input", updateOrderMessage);
+    orderMessage.addEventListener("input", () => {
+      sendOrderWaBtn.href = buildWhatsAppUrl(orderMessage.value);
+    });
+
+    document.querySelectorAll(".open-order-modal").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateOrderMessage();
+        orderModalBackdrop.classList.add("open");
+      });
+    });
+
+    function closeOrderModal() {
+      orderModalBackdrop.classList.remove("open");
+    }
+
+    orderModalClose.addEventListener("click", closeOrderModal);
+    orderModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === orderModalBackdrop) closeOrderModal();
+    });
+
+    const footerWaLink = document.getElementById("footerWaLink");
+    if (footerWaLink) {
+      footerWaLink.href = buildWhatsAppUrl(
+        "Oi, Maria! Vi seu portfólio de buquês artesanais e gostaria de fazer uma encomenda."
+      );
+    }
+
+    updateOrderMessage();
+    renderServices();
+
+    // Introdução: arrastar para baixo puxa o laço e abre o site como um presente
+    const giftIntro = document.getElementById("giftIntro");
+    const giftOpenBtn = document.getElementById("giftOpenBtn");
+    const replayIntroBtn = document.getElementById("replayIntroBtn");
+
+    document.body.style.overflow = "hidden";
+    let startY = null;
+    let pull = 0;
+    let opened = false;
+    let hideTimeout = null;
+    const threshold = 110;
+
+    const setPull = (value) => {
+      pull = Math.max(0, Math.min(1, value));
+      giftIntro.style.setProperty("--pull", pull.toFixed(3));
+    };
+
+    const openSite = () => {
+      if (opened) return;
+      opened = true;
+      giftIntro.style.setProperty("--pull", "1");
+      giftIntro.classList.add("is-opening");
+      document.body.style.overflow = "";
+
+      setTimeout(() => {
+        giftIntro.classList.add("is-done");
+      }, 600);
+
+      hideTimeout = setTimeout(() => {
+        giftIntro.classList.add("is-hidden");
+      }, 1150);
+    };
+
+    const resetIntro = () => {
+      clearTimeout(hideTimeout);
+      opened = false;
+      startY = null;
+      setPull(0);
+      giftIntro.classList.remove("is-opening", "is-done", "is-hidden");
+      document.body.style.overflow = "hidden";
+    };
+
+    const onPointerDown = (e) => {
+      if (opened || e.target === giftOpenBtn) return;
+      startY = e.clientY;
+      giftIntro.setPointerCapture?.(e.pointerId);
+    };
+
+    const onPointerMove = (e) => {
+      if (opened || startY === null) return;
+      const deltaY = e.clientY - startY;
+      if (deltaY > 0) {
+        setPull(deltaY / threshold);
+        if (pull >= 1) {
+          startY = null;
+          openSite();
+        }
+      }
+    };
+
+    const onPointerUp = () => {
+      if (opened || startY === null) return;
+      startY = null;
+      if (pull >= 0.35) {
+        openSite();
+      } else {
+        setPull(0);
+      }
+    };
+
+    giftIntro.addEventListener("pointerdown", onPointerDown);
+    giftIntro.addEventListener("pointermove", onPointerMove);
+    giftIntro.addEventListener("pointerup", onPointerUp);
+    giftIntro.addEventListener("pointercancel", onPointerUp);
+
+    giftIntro.addEventListener(
+      "wheel",
+      (e) => {
+        if (opened) return;
+        if (e.deltaY > 0) {
+          e.preventDefault();
+          setPull(pull + e.deltaY / 240);
+          if (pull >= 0.65) openSite();
+        }
+      },
+      { passive: false }
+    );
+
+    giftOpenBtn.addEventListener("click", openSite);
+    replayIntroBtn.addEventListener("click", resetIntro);
+
+    window.addEventListener("keydown", (e) => {
+      if (!opened && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openSite();
+      }
+    });
+  </script>
+</body>
+</html>
